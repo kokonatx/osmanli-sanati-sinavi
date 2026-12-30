@@ -1,5 +1,13 @@
 {
-const KONU=[["Osmanlı'nın Doğuşu","#8f3a26","19_0"],["Erken Osmanlı Yapıları","#9a4a1c","13_1"],["Klasik Dönem ve Külliye","#1b4a9c","38_0"],["Büyük Camiler ve Kavramlar","#34408f","50_0"],["Minyatürün Doğuşu","#7d5510","61.2_0"],["Matrakçı ve Büyük Şenlik","#1d6a4d","79_0"],["Levni ve Minyatürün Sonu","#a5283f","88_1"],["Lale Devri","#0f6672","101_0"],["Boğaziçi ve Asker Ressamlar","#245a78","110_0"],["Osman Hamdi ve Kuşağı","#5f2d70","139_0"]];
+const KONU=[["Osmanlı'nın Doğuşu","#8f3a26","19_0"],["Erken Osmanlı Yapıları","#9a4a1c","13_1"],["Klasik Dönem ve Külliye","#1b4a9c","38_0"],["Büyük Camiler ve Kavramlar","#34408f","50_0"],["Minyatürün Doğuşu","#7d5510","61.2_0"],["Matrakçı ve Büyük Şenlik","#1d6a4d","73_0"],["Levni ve Minyatürün Sonu","#a5283f","88_1"],["Lale Devri","#0f6672","101_0"],["Boğaziçi ve Asker Ressamlar","#245a78","110_0"],["Osman Hamdi ve Kuşağı","#5f2d70","139_0"]];
+// dizideki videolar: konu sırasıyla aynı. [ad, süre (sn), bağlantı]. Video internete yüklenirse bağlantıyı üçüncü alana yaz.
+const VIDEO=[["Osmanlı'nın Doğuşu ve Erken Mimari",333,""],["Erken Osmanlı Yapıları Turu",308,""],["Klasik Dönem ve Fatih Külliyesi",356,""],["Süleymaniye, Selimiye, Sultanahmet",339,""],["Osmanlı Minyatürü: Doğuş ve Yükseliş",393,""],["Matrakçı Nasuh ve Büyük Şenlik",473,""],["Levni ve Minyatürün Vedası",223,""],["Batıya Açılan Kapı: Lale Devri",294,""],["Boğaziçi Ressamları ve Asker Ressamlar",472,""],["Üç Ressam ve Osman Hamdi Bey",552,""]];
+const dk=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+// en çok yanlış gelen iki video. Eşitlikte önce yanlış oranına, sonra geçmişte biriken yanlışlara bakar
+function oner(l){return VIDEO.map((v,t)=>{const q=l.filter(r=>r.q.t===t),y=q.filter(r=>r.c!==0);return{t,v,y,o:q.length?y.length/q.length:0,g:yanlislar().filter(x=>x.t===t).length}}).filter(a=>a.y.length).sort((a,b)=>b.y.length-a.y.length||b.o-a.o||b.g-a.g||a.t-b.t).slice(0,2)}
+function videoKart(a,i){const m=new Map;for(const {q} of a.y){const e=m.get(q.b)||{n:0,z:q.z};e.n++;e.z=Math.min(e.z,q.z);m.set(q.b,e)}
+  const k=[...m].sort((x,y)=>y[1].n-x[1].n||x[1].z-y[1].z).slice(0,4).sort((x,y)=>x[1].z-y[1].z),[ad,sn,u]=a.v;
+  return`<article class="vid" style="background:${KONU[a.t][1]}"><img src="g/${KONU[a.t][2]}.webp" alt=""><div><small>${i?'Sonra bunu izle':'Önce bunu izle'}</small><h3>${a.t+1}. bölüm: ${ad}</h3><p>${a.y.length} yanlışın bu videodan. Süresi ${dk(sn)}.</p></div><ul>${k.map(([b,e])=>`<li><b>${dk(e.z)}</b><span>${esc(b)}</span></li>`).join('')}</ul>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Videoyu aç</a>`:''}</article>`}
 const S=window.SORULAR,BY=Object.fromEntries(S.map(q=>[q.id,q])),$=(s,k=document)=>k.querySelector(s),app=$('#app'),sheet=$('#sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const kar=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -66,12 +74,13 @@ function ileri(){if(ekran!=='soru'||K.o.l[K.o.s].c==null)return;titre(8);nota(52
 
 function sonuc(){
   ekran='sonuc';kapat();document.body.classList.remove('metinac');const o=K.o;K.o=null;yaz();
-  const l=o.l.map(r=>({...r,q:BY[r.id]})),d=l.filter(r=>r.c===0).length,y=l.filter(r=>r.c!==0),p=Math.round(d/l.length*100);son={y,p,d,n:l.length};
+  const l=o.l.map(r=>({...r,q:BY[r.id]})),d=l.filter(r=>r.c===0).length,y=l.filter(r=>r.c!==0),p=Math.round(d/l.length*100);son={y,p,d,n:l.length};const on=oner(l);
   renk(p>=70?'#0b6a55':p>=45?'#0f5a66':'#8f3a26');
   app.innerHTML=`<header class="puan k">${KAP('kap')}<b>${p}</b><p>${l.length} sorudan ${d} doğru. ${p>=90?'Bu konu sende!':p>=70?'Çok iyi gidiyorsun.':p>=45?'Temel tamam, yanlışlarını bir kez daha çöz.':'Yanlışlarını okuyup yeniden dene, hızla artar.'}</p></header>
   <div class="liste"><div class="dug">${y.length?`<button class="ana" data-m="tekrar"><span>Yanlışları tekrar çöz<small>${y.length} soru</small></span>${I.git}</button>`:''}<button class="iki" data-m="ana">Ana ekran</button><button class="iki" data-m="paylas">Arkadaşına gönder</button></div>
+  ${on.length?`<section><h2>${on.length>1?'Sana önerim: bu iki video':'Sana önerim: bu video'}</h2><div class="vidler">${on.map(videoKart).join('')}</div></section>`:'<section><h2>Hiç yanlışın yok</h2><p>Video önermeme gerek kalmadı. İstersen tüm soruları dene.</p></section>'}
   <section><h2>Konulara göre</h2>${KONU.map(([a,c],t)=>{const q=l.filter(r=>r.q.t===t),k=q.filter(r=>r.c===0).length;return q.length?`<div class="sat" style="--c:light-dark(${c},color-mix(in srgb,${c} 55%,#fff));--w:${k/q.length*100}%"><span>${a}</span><span>${k}/${q.length}</span><i></i></div>`:''}).join('')}</section>
-  ${y.length?`<section><h2>Yanlışların</h2><div class="yan">${y.map(({q,c})=>`<article>${q.i?`<img src="g/${q.i}.webp" alt="" loading="lazy">`:''}<h3>${esc(q.q)}</h3><p class="d1">${esc(q.o[0][0])}</p><p>${esc(q.e)}</p><p class="y1"><b>${esc(q.o[c][0])}:</b> ${esc(q.o[c][1])}</p></article>`).join('')}</div></section>`:''}</div>`;
+  ${y.length?`<section><h2>Yanlışların</h2><div class="yan">${y.map(({q,c})=>`<article>${q.i?`<img src="g/${q.i}.webp" alt="" loading="lazy">`:''}<h3>${esc(q.q)}</h3><p class="d1">${esc(q.o[0][0])}</p><p>${esc(q.e)}</p><p class="y1"><b>${esc(q.o[c][0])}:</b> ${esc(q.o[c][1])}</p><p class="yer">Videoda: ${q.t+1}. bölüm, ${dk(q.z)}</p></article>`).join('')}</div></section>`:''}</div>`;
   scrollTo(0,0);if(p>=70){konfeti();[523,659,784,1046].forEach((f,i)=>nota(f,i*.11,.3))}
 }
 let son,sil=0;

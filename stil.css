@@ -83,6 +83,12 @@ h1,h2,h3,p{margin:0}h1,h2{font-family:Rakkas,Georgia,serif;font-weight:400;line-
 .sat{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-bottom:13px;font-weight:700}.sat i{grid-column:1/3;height:10px;border-radius:5px;background:var(--cizgi);overflow:hidden}.sat i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:5px}
 .yan{display:grid;gap:12px;margin-top:12px}.yan article{border:2px solid var(--cizgi);border-radius:16px;padding:14px;display:flow-root}.yan img{float:right;width:84px;height:84px;object-fit:cover;border-radius:10px;margin:0 0 8px 12px}.yan h3{font-size:18px;line-height:1.25;margin-bottom:8px}.yan p{font-size:17px}.yan .d1{color:var(--dogru);font-weight:700}.yan .y1{margin-top:6px}
 .liste section{margin-bottom:28px}
+.vidler{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.vid{color:#fff;border-radius:20px;padding:14px;display:grid;grid-template-columns:92px 1fr;gap:14px;align-content:start}
+.vid img{width:92px;height:112px;object-fit:cover;border-radius:12px}.vid small{font-weight:700;font-size:16px}.vid h3{font:400 23px/1.1 Rakkas,serif;margin:2px 0 6px;text-wrap:balance}.vid p{font-size:17px;line-height:1.3}
+.vid ul{grid-column:1/3;list-style:none;margin:0;padding:4px 14px;background:#0003;border-radius:12px}.vid li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:8px 0}.vid li+li{border-top:1px solid #fff3}.vid li b{font-variant-numeric:tabular-nums}
+.vid a{grid-column:1/3;background:#fff;color:#15222b;font-weight:800;text-align:center;text-decoration:none;border-radius:14px;padding:13px}
+.yan .yer{margin-top:8px;font-weight:700;color:var(--sol);font-size:16px}
 #zoom{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000e;color:#fff}#zoom div{width:100%;height:100%;overflow:auto;display:grid;place-items:center;touch-action:pan-x pan-y pinch-zoom}#zoom img{max-width:100vw;max-height:100dvh;object-fit:contain}#zoom img.b{max-width:none;max-height:none;width:210vw}
 #zoomkapat{position:fixed;z-index:2;top:calc(env(safe-area-inset-top) + 10px);right:12px;width:48px;height:48px;border-radius:50%;background:#fff;color:#111;text-align:center;font-weight:800}
 #konfeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
